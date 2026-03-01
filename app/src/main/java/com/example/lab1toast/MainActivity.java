@@ -1,0 +1,50 @@
+package com.example.lab1toast;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.appbar.MaterialToolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    // Déclaration d'une variable pour stocker la valeur du compteur
+    private int count = 0;
+
+    
+    private TextView textCount;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main); // lie le XML au code
+
+        // Liaison des composants XML avec le code Java
+        textCount = findViewById(R.id.text_count);
+        Button buttonToast = findViewById(R.id.button_toast);
+        Button buttonCount = findViewById(R.id.button_count);
+
+        // Lorsque l'utilisateur clique sur "Afficher un message"
+        buttonToast.setOnClickListener(v -> {
+            Toast.makeText(this, "Hello Toast!", Toast.LENGTH_SHORT).show();
+        });
+
+        // Lorsque l'utilisateur clique sur "Incrémenter le compteur"
+        buttonCount.setOnClickListener(this::onClick);
+        MaterialToolbar toolbar = findViewById(R.id.topAppBar);
+        setSupportActionBar(toolbar);
+    }
+
+    private void onClick(View v) {
+        count++; // ajoute 1
+        textCount.setText(String.valueOf(count)); // affiche la nouvelle valeur
+    }
+}

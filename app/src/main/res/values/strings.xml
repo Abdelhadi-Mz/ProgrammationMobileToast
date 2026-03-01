@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lab1Toast</string>
+    <string name="afficher_un_message">Toast</string>
+    <string name="incr_menter_le_compteur">Count</string>
+    <string name="_0">0</string>
+    <string name="hello_toast">Hello Toast</string>
+</resources>
